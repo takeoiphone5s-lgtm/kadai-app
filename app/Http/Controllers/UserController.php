@@ -20,7 +20,7 @@ class UserController extends Controller
      */
     public function show(Request $request, User $user): View
     {
-        $user = User::find(3);
+
 
         // フォロー数 / フォロワー数を件数クエリだけで取得する
         $user->loadCount(['followings', 'followers']);

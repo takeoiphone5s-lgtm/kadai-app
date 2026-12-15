@@ -41,6 +41,10 @@ class LoginController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        Auth::logout();
+
+        $request->session()->invalidate();
+
         return redirect()->route('login');
     }
 }

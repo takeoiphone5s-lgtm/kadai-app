@@ -32,6 +32,7 @@ class HomeController extends Controller
         // 削除済みの投稿は SoftDeletes によって自動的に除外される。
         $posts = Post::query()
             ->whereIn('user_id', $userIds)
+            ->where('is_deleted', false)
             ->with('user')
             ->latest()
             ->latest('id')
